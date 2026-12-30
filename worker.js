@@ -5,13 +5,16 @@ const HTML = `<!doctype html><html lang="sk"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#111;color:#fff;padding:16px}
 main{max-width:380px;margin:auto}
-#card{border-radius:16px;padding:18px;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+#card{color:#fff;border-radius:16px;padding:18px;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
 small{display:block;font-weight:700;font-size:12px;text-transform:uppercase}
 .row{display:flex;justify-content:space-between;gap:12px;font-size:21px}.row div:last-child,.top{text-align:right}
 .qr{background:#fff;color:#000;border-radius:10px;padding:12px;margin:auto;text-align:center;font-weight:600;font-size:13px}
 .qr .ph{width:150px;height:150px;margin:0 auto 6px}.ph svg{width:100%;height:100%}.qr{max-width:100%;overflow-wrap:anywhere}
 .two{display:flex;gap:8px}.two button{margin-top:8px;background:#333;color:#fff;font-size:14px}
 #tpl{margin:0 0 14px}
+.sw{display:flex;justify-content:space-between;margin-top:6px}.sw input{-webkit-appearance:none;appearance:none;width:44px;height:44px;border-radius:50%;margin:0;padding:0;border:2px solid #888;cursor:pointer}
+.sw input:checked{border:3px solid #fff;box-shadow:0 0 0 3px #888}
+#bg{height:48px;padding:4px}label{color:inherit!important;opacity:.75}
 label{display:block;margin-top:12px;font-size:13px;color:#aaa}
 input,select,button{width:100%;padding:12px;border-radius:10px;border:0;font-size:16px;margin-top:4px}
 button{background:#fff;color:#000;font-weight:700;margin-top:18px}
@@ -26,7 +29,8 @@ button{background:#fff;color:#000;font-weight:700;margin-top:18px}
 </div>
 <form method="post" action="/pass">
 <label>Názov<input name="title" value="Moja vstupenka" maxlength="30"></label>
-<label>Farba<select name="color"><option value="orange">Oranžová</option><option value="blue">Modrá</option><option value="green">Zelená</option><option value="red">Červená</option><option value="purple">Fialová</option><option value="dark">Tmavá</option></select></label>
+<label>Farba karty</label><div class="sw"><input type="radio" name="color" value="orange" aria-label="Oranžová" title="Oranžová" style="background:#e8953a"><input type="radio" name="color" value="blue" aria-label="Modrá" title="Modrá" style="background:#2563c9"><input type="radio" name="color" value="green" aria-label="Zelená" title="Zelená" style="background:#23804a"><input type="radio" name="color" value="red" aria-label="Červená" title="Červená" style="background:#c0392b"><input type="radio" name="color" value="purple" aria-label="Fialová" title="Fialová" style="background:#7141b5"><input type="radio" name="color" value="dark" aria-label="Tmavá" title="Tmavá" style="background:#2a2a2e"></div>
+<label>Pozadie stránky (do Walletu sa neprenáša)<input type="color" id="bg" value="#111111"></label>
 <label>Popis čísla<input name="l1" value="Vstupenka č." maxlength="20"></label>
 <label><span>Číslo</span><input name="number" value="00001" maxlength="20"></label>
 <label>Popis 1. poľa<input name="l2" value="Meno" maxlength="20"></label>
@@ -66,7 +70,11 @@ $('dl').addEventListener('click',()=>{if(!qr)return;const n=qr.getModuleCount(),
 c.width=c.height=(n+8)*m;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
 for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))g.fillRect((x+4)*m,(y+4)*m,m,m);
 const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-kod.png';a.click();});
-f.addEventListener('input',u);apply();
+function bg(c){document.body.style.background=c;const n=parseInt(c.slice(1),16);
+document.body.style.color=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>150?'#000':'#fff';}
+$('bg').addEventListener('input',e=>{bg(e.target.value);try{localStorage.setItem('bg',e.target.value)}catch(x){}});
+try{const c=localStorage.getItem('bg');if(c){$('bg').value=c;bg(c)}}catch(x){}
+f.addEventListener('input',u);f.addEventListener('change',u);apply();
 </script></body></html>`;
 
 export default {
