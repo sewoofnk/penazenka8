@@ -43,12 +43,13 @@ export default {
     if (req.method !== 'POST' || path !== '/pass')
       return new Response(HTML, { headers: { 'content-type': 'text/html; charset=utf-8' } });
     const f = await req.formData();
+    const key = String(env.WW_KEY || '').trim();
     const v = (k, max = 40) => String(f.get(k) || '').slice(0, max);
     const colors = ['orange', 'blue', 'green', 'red', 'purple', 'dark'];
     const field = (label, value) => [{ label, value: value || '-' }];
     const r = await fetch('https://api.walletwallet.dev/api/passes', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.WW_KEY },
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
       body: JSON.stringify({
         logoText: v('title', 30),
         colorPreset: colors.includes(v('color')) ? v('color') : 'dark',
@@ -60,8 +61,13 @@ export default {
       }),
     });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok || !data.applePass)
-      return new Response('Pas sa nepodarilo vytvoriť (' + r.status + '). Skontroluj WW_KEY.', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    if (!r.ok || !data.applePass) {
+      const info = !key ? 'Worker nevidí WW_KEY.'
+        : 'Kľúč: dĺžka ' + key.length + ', začína na ww_live_: ' + (key.startsWith('ww_live_') ? 'áno' : 'NIE') + '.';
+      const msg = String(data.error || data.message || '').slice(0, 200).split(key || '\\0').join('***');
+      return new Response('Pas sa nepodarilo vytvoriť (' + r.status + '). ' + info + ' ' + msg,
+        { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
     const bytes = Uint8Array.from(atob(data.applePass), c => c.charCodeAt(0));
     return new Response(bytes, { headers: {
       'content-type': 'application/vnd.apple.pkpass',
