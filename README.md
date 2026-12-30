@@ -9,10 +9,10 @@ Beží ako jeden Cloudflare Worker (`worker.js`). Pas podpisuje služba WalletWa
 3. V nastaveniach Workera pridaj Secret `WW_KEY` s kľúčom. Kľúč nikdy nedávaj do repozitára.
 4. Adresu Workera otvor na iPhone v Safari.
 
-Na stránke sú šablóny a generátor QR kódu (knižnica qrcode-generator z cdnjs).
+Editor so šablónami, všetkými bezplatnými poľami a náhľadom kódov QR, PDF417, Aztec a Code128 (knižnica bwip-js z jsDelivr).
 
 ## Poznámky
-- Bezplatný plán: 1000 pasov mesačne, obmedzený branding, iba prednastavené farby.
+- Bezplatný plán: 1000 pasov mesačne, obmedzený branding, iba prednastavené farby; vlastné obrázky, polohy a tlačidlá sú v pláne Pro.
 - Údaje z formulára sa posielajú do WalletWallet.
 - Stránka nemá prihlásenie, kto pozná adresu, míňa tvoj limit.
 - Vytvorená karta nenahrádza oficiálnu permanentku ani vstupenku.
