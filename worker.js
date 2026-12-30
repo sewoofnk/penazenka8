@@ -62,7 +62,8 @@ export default {
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok || !data.applePass) {
-      const info = !key ? 'Worker nevidí WW_KEY.'
+      const names = Object.keys(env).map(n => n.includes('ww_') ? '(kľúč je vložený v názve!)' : JSON.stringify(n));
+      const info = !key ? 'Worker nevidí WW_KEY. Premenné, ktoré vidí: ' + (names.join(', ') || 'žiadne') + '.'
         : 'Kľúč: dĺžka ' + key.length + ', začína na ww_live_: ' + (key.startsWith('ww_live_') ? 'áno' : 'NIE') + '.';
       const msg = String(data.error || data.message || '').slice(0, 200).split(key || '\\0').join('***');
       return new Response('Pas sa nepodarilo vytvoriť (' + r.status + '). ' + info + ' ' + msg,
