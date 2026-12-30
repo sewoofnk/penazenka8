@@ -14,7 +14,7 @@ small{display:block;font-weight:700;font-size:12px;text-transform:uppercase}
 #tpl{margin:0 0 14px}
 .sw{display:flex;justify-content:space-between;margin-top:6px}.sw input{-webkit-appearance:none;appearance:none;width:44px;height:44px;border-radius:50%;margin:0;padding:0;border:2px solid #888;cursor:pointer}
 .sw input:checked{border:3px solid #fff;box-shadow:0 0 0 3px #888}
-#bg{height:48px;padding:4px}label{color:inherit!important;opacity:.75}
+#bg{height:48px;padding:4px}label{color:inherit!important}
 label{display:block;margin-top:12px;font-size:13px;color:#aaa}
 input,select,button{width:100%;padding:12px;border-radius:10px;border:0;font-size:16px;margin-top:4px}
 button{background:#fff;color:#000;font-weight:700;margin-top:18px}
